@@ -24,13 +24,13 @@ export const BlogCard = ({ post, index, featured = false }: BlogCardProps) => {
       y: 0,
       scale: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 20,
         stiffness: 300,
         delay: index * 0.1
       }
     }
-  };
+  } as const;
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);

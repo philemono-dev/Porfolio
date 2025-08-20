@@ -46,7 +46,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
         dot: "bg-sunny-500"
       }
     };
-    return colorMap[color] || colorMap.mint;
+    return colorMap[color as keyof typeof colorMap] || colorMap.mint;
   };
 
   const colors = getColorClasses(project.color);
@@ -62,13 +62,13 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       y: 0,
       scale: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 20,
         stiffness: 300,
         delay: index * 0.1
       }
     }
-  };
+  } as const;
 
   const expandVariants = {
     collapsed: { height: "auto" },
@@ -76,10 +76,10 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       height: "auto",
       transition: {
         duration: 0.4,
-        ease: "easeInOut"
+        ease: "easeInOut" as const
       }
     }
-  };
+  } as const;
 
   return (
     <motion.div

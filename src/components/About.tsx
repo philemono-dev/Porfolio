@@ -15,7 +15,7 @@ export const About = () => {
         delayChildren: 0.2,
       }
     }
-  };
+  } as const;
 
   const itemVariants = {
     hidden: { y: 50, opacity: 0 },
@@ -23,12 +23,12 @@ export const About = () => {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 12,
         stiffness: 200
       }
     }
-  };
+  } as const;
 
   const timelineEvents = [
     {

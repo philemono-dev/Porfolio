@@ -35,7 +35,7 @@ export const AnimatedLogo = ({ size = 'md', className = '' }: AnimatedLogoProps)
       transition: {
         delay: i * 0.1,
         duration: 0.8,
-        type: "spring",
+        type: "spring" as const,
         damping: 12,
         stiffness: 200
       }
@@ -46,7 +46,7 @@ export const AnimatedLogo = ({ size = 'md', className = '' }: AnimatedLogoProps)
       scale: 1.1,
       transition: {
         duration: 0.5,
-        type: "spring"
+        type: "spring" as const
       }
     }
   };
@@ -62,10 +62,10 @@ export const AnimatedLogo = ({ size = 'md', className = '' }: AnimatedLogoProps)
       transition: {
         delay: 0.8,
         duration: 1.5,
-        ease: "easeInOut"
+        ease: "easeInOut" as const
       }
     }
-  };
+  } as const;
 
   const sparkleVariants = {
     hidden: { 

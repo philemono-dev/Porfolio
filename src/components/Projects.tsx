@@ -87,7 +87,7 @@ export const Projects = () => {
         delayChildren: 0.1,
       }
     }
-  };
+  } as const;
 
   const headerVariants = {
     hidden: { y: 50, opacity: 0 },
@@ -95,12 +95,12 @@ export const Projects = () => {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 12,
         stiffness: 200
       }
     }
-  };
+  } as const;
 
   return (
     <section ref={ref} className="relative py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-800">

@@ -12,7 +12,7 @@ export const Hero = () => {
         delayChildren: 0.2,
       }
     }
-  };
+  } as const;
 
   const itemVariants = {
     hidden: { y: 50, opacity: 0 },
@@ -20,12 +20,12 @@ export const Hero = () => {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 12,
         stiffness: 200
       }
     }
-  };
+  } as const;
 
   const buttonVariants = {
     hidden: { scale: 0, opacity: 0 },
@@ -33,7 +33,7 @@ export const Hero = () => {
       scale: 1,
       opacity: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 8,
         stiffness: 300
       }
@@ -42,7 +42,7 @@ export const Hero = () => {
       scale: 1.05,
       y: -5,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 10,
         stiffness: 400
       }
@@ -50,7 +50,7 @@ export const Hero = () => {
     tap: {
       scale: 0.95
     }
-  };
+  } as const;
 
   const floatingVariants = {
     float: {
@@ -59,7 +59,7 @@ export const Hero = () => {
       transition: {
         duration: 4,
         repeat: Infinity,
-        ease: "easeInOut"
+        ease: "easeInOut" as const
       }
     }
   };

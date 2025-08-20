@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Code, Palette, Sparkles, Brain, Zap, Rocket } from 'lucide-react';
+import { Code, Sparkles, Brain, Zap, Rocket } from 'lucide-react';
 import type { TechCategory } from '../types';
 
 export const Technologies = () => {
@@ -111,7 +111,7 @@ export const Technologies = () => {
         light: "bg-sunny-50 dark:bg-sunny-900/20"
       }
     };
-    return colorMap[color] || colorMap.mint;
+    return colorMap[color as keyof typeof colorMap] || colorMap.mint;
   };
 
   const getLevelColor = (level: string) => {
@@ -143,7 +143,7 @@ export const Technologies = () => {
         delayChildren: 0.1,
       }
     }
-  };
+  } as const;
 
   const categoryVariants = {
     hidden: { y: 100, opacity: 0 },
@@ -151,12 +151,12 @@ export const Technologies = () => {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 20,
         stiffness: 300
       }
     }
-  };
+  } as const;
 
   const techVariants = {
     hidden: { scale: 0, opacity: 0 },
@@ -164,13 +164,13 @@ export const Technologies = () => {
       scale: 1,
       opacity: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 15,
         stiffness: 300,
         delay: i * 0.05
       }
     })
-  };
+  } as const;
 
   return (
     <section ref={ref} className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900">
@@ -193,7 +193,7 @@ export const Technologies = () => {
 
           {/* Categories Grid */}
           <div className="grid lg:grid-cols-2 gap-8">
-            {techCategories.map((category, categoryIndex) => {
+            {techCategories.map((category) => {
               const colors = getColorClasses(category.color);
               const IconComponent = getIcon(category.id);
               
