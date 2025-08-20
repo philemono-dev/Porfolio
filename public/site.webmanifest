@@ -1,0 +1,10 @@
+{
+  "name": "Philo - Product Builder & Storyteller",
+  "short_name": "Philo",
+  "description": "Product thinker, entrepreneur, and storyteller who loves turning wild ideas into reality.",
+  "icons": [],
+  "theme_color": "#2dd4bf",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}
